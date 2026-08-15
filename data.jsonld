@@ -1,0 +1,89 @@
+{
+  "@context": {
+    "@language": "en-us",
+    "CIP100": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0100/README.md#",
+    "CIP108": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0108/README.md#",
+    "hashAlgorithm": "CIP100:hashAlgorithm",
+    "body": {
+      "@id": "CIP108:body",
+      "@context": {
+        "references": {
+          "@id": "CIP108:references",
+          "@container": "@set",
+          "@context": {
+            "GovernanceMetadata": "CIP100:GovernanceMetadataReference",
+            "Other": "CIP100:OtherReference",
+            "label": "CIP100:reference-label",
+            "uri": "CIP100:reference-uri",
+            "referenceHash": {
+              "@id": "CIP108:referenceHash",
+              "@context": {
+                "hashDigest": "CIP108:hashDigest",
+                "hashAlgorithm": "CIP100:hashAlgorithm"
+              }
+            }
+          }
+        },
+        "title": "CIP108:title",
+        "abstract": "CIP108:abstract",
+        "motivation": "CIP108:motivation",
+        "rationale": "CIP108:rationale"
+      }
+    },
+    "authors": {
+      "@id": "CIP100:authors",
+      "@container": "@set",
+      "@context": {
+        "name": "http://xmlns.com/foaf/0.1/name",
+        "witness": {
+          "@id": "CIP100:witness",
+          "@context": {
+            "witnessAlgorithm": "CIP100:witnessAlgorithm",
+            "publicKey": "CIP100:publicKey",
+            "signature": "CIP100:signature"
+          }
+        }
+      }
+    }
+  },
+  "authors": [],
+  "hashAlgorithm": "blake2b-256",
+  "body": {
+    "abstract": "AURORA creates shared market infrastructure for Cardano-native credit markets. Cardano’s eUTxO architecture can represent individual credit opportunities as distinct Loan Request UTxOs, but the ecosystem lacks common infrastructure for describing, verifying, discovering and filtering those opportunities consistently across compatible lending implementations.\n\nTreasury funding will produce the open standards and software required to provide that shared layer, including the Metadata Standard, Verification Framework, Aurora Discovery Engine, open APIs, filtering and query tooling, developer tooling and a reference implementation. These components allow compatible credit opportunities to expose standardized information, be indexed and discovered through common interfaces, and be evaluated according to different application and capital-provider requirements.\n\nAurora does not replace the underlying lending protocols or become a lending protocol itself. It does not originate loans, provide lending capital, allocate capital or perform settlement. Instead, it provides optional shared market infrastructure around compatible Cardano credit implementations while allowing those implementations to retain their own lending logic and commercial models.\n\nThe Treasury request is 1,000,000 ADA for approximately five months of infrastructure delivery across four milestones. All Treasury-funded software, standards and reference implementations will be released under Apache License 2.0 with public documentation and sufficient operating guidance for third parties to inspect, use, operate, modify and extend the infrastructure independently.",
+    "motivation": "Cardano’s eUTxO model is naturally suited to credit markets built around individual financial agreements. A Loan Request UTxO can represent a distinct credit opportunity with its own parties, terms, duration, asset, verification requirements, risk characteristics and lifecycle rather than requiring all lending activity to be organized through a shared liquidity pool.\n\nCompatible lending protocols can create and execute these individual opportunities, but the existence of Loan Request UTxOs alone does not create a coherent market. Applications and capital providers still need consistent ways to understand what an opportunity represents, discover relevant opportunities across implementations, evaluate attached verification information, filter according to their own criteria and observe relevant lifecycle information.\n\nWithout shared infrastructure, each lending application or capital provider must recreate similar metadata formats, indexing systems, verification workflows, discovery interfaces and filtering logic independently. This produces fragmented market information, repeated integration work and protocol-specific interfaces that become increasingly difficult to use as more lending models, verification systems and capital-provider requirements emerge.\n\nAurora addresses this market-information problem rather than the lending function itself. Shared standards and open discovery infrastructure allow independent credit implementations to remain technically distinct while exposing their opportunities through common interfaces that future applications and capital providers can understand and evaluate consistently.\n",
+    "rationale": "Aurora operates as an optional shared layer around compatible Cardano credit-market implementations. The Metadata Standard defines how Loan Request UTxOs can expose consistent machine-readable information without requiring changes to the underlying lending contracts. This allows opportunities created by different implementations to be interpreted through a common market-information model.\n\nThe Verification Framework provides a common way to reference and evaluate institutional, eligibility, compliance and other proof-based information associated with an opportunity. It is designed to support different credential systems, proof systems and verification providers rather than requiring one identity provider or verification technology.\n\nThe Aurora Discovery Engine indexes compatible Loan Request UTxOs and their associated metadata, making otherwise independent opportunities discoverable through open interfaces. Open APIs, filtering capabilities and the Reference Query Library allow applications to query opportunities according to criteria such as jurisdiction, duration, asset, ticket size and verification requirements. The Capital Provider Profile Standard provides a structured way for capital-provider requirements to be represented and translated into those discovery and filtering criteria.\n\nDeveloper tooling and the reference implementation demonstrate how third parties can create Aurora-compatible metadata, index opportunities, query the Discovery Engine and evaluate verification references. The implementation includes an end-to-end technical demonstration, public documentation and independent security, legal and Treasury-use review so that the resulting infrastructure and funded delivery can be independently assessed.\n\nAurora does not originate loans, provide Treasury-funded lending capital, determine which opportunities receive funding, replace compatible lending protocols or require Fairway to operate the infrastructure. Lending execution and commercial activity remain the responsibility of the relevant market participants and underlying lending implementations.\nFairway leads implementation and project coordination, with selected technical contributions from Sundial relating to capital-provider-facing standards and interoperability, and technical advisory input from Fallen Icarus / Rusty relating to the underlying transaction-based credit-market and Loan Request UTxO architecture. These contributions form part of one integrated Aurora implementation.\n\nAll Treasury-funded outputs will be released under Apache License 2.0 and may be independently used, operated, modified and extended by Cardano builders. Treasury funding therefore creates the shared metadata, verification, discovery and filtering infrastructure once, reducing the need for future credit applications to rebuild the same market-facing infrastructure independently.\n",
+    "references": [
+      {
+        "@type": "Other",
+        "label": "Full Proposal (Immutable PDF/Markdown)",
+        "uri": "https://github.com/fairway-global/aurora-proposal"
+      },
+      {
+        "@type": "Other",
+        "label": "GitHub Repository",
+        "uri": "https://github.com/fairway-global/aurora-metadata-standard-and-indexer"
+      },
+      {
+        "@type": "Other",
+        "label": "Project Website",
+        "uri": "https://fairway.global"
+      },
+      {
+        "@type": "Other",
+        "label": "Presentation / Slide Deck",
+        "uri": "https://canva.link/cardano-aurora"
+      },
+      {
+        "@type": "Other",
+        "label": "Project X",
+        "uri": "https://x.com/fairway_global"
+      },
+      {
+        "@type": "Other",
+        "label": "Lead Proposer X",
+        "uri": "https://x.com/Henrik_Met"
+      }
+    ],
+    "title": "AURORA: Open infrastructure for bringing real credit markets to Cardano."
+  }
+}
